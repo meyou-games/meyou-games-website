@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meyou-Games — Independent Pixel Game Studio</title>
+  <meta name="description" content="Meyou-Games is an independent game studio crafting premium pixel-art mobile games — from card puzzles to relaxing swipe experiences." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #16101f;
+      --bg-2:      #1e1630;
+      --panel:     #251b3a;
+      --panel-2:   #2f2447;
+      --ink:       #ece3d0;   /* parchment */
+      --muted:     #b3a7cf;
+      --gold:      #ffcf4a;
+      --gold-2:    #ffe89b;
+      --royal:     #7b5cff;
+      --royal-lo:  #4b3aa8;
+      --emerald:   #4fd1a5;
+      --ruby:      #ff5d7e;
+      --line:      #3a2d5c;
+      --shadow:    #0a0712;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "VT323", monospace;
+      font-size: 20px;
+      background:
+        radial-gradient(900px 500px at 50% -15%, rgba(123,92,255,.28), transparent 65%),
+        radial-gradient(700px 400px at 85% 10%, rgba(255,207,74,.10), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      image-rendering: pixelated;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
+    .pixel { font-family: "Press Start 2P", monospace; }
+
+    /* ---------- Header ---------- */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(22,16,31,.9);
+      border-bottom: 3px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand .crest {
+      width: 40px; height: 40px;
+      background: linear-gradient(145deg, var(--gold-2), var(--gold));
+      border: 3px solid var(--shadow);
+      box-shadow: 3px 3px 0 var(--shadow);
+      display: grid; place-items: center; font-size: 18px;
+      image-rendering: pixelated;
+    }
+    .brand .name { font-family: "Press Start 2P", monospace; font-size: .72rem; color: var(--gold-2); letter-spacing: 1px; }
+    .nav-links { display: flex; gap: 26px; font-size: 1.25rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--gold-2); }
+    @media (max-width: 680px) { .nav-links { display: none; } }
+
+    /* ---------- Hero ---------- */
+    .hero { text-align: center; padding: 96px 0 88px; position: relative; }
+    .tag {
+      display: inline-block; font-family: "Press Start 2P", monospace; font-size: .58rem;
+      color: var(--gold); background: rgba(255,207,74,.08);
+      border: 2px solid var(--gold); box-shadow: 3px 3px 0 var(--shadow);
+      padding: 10px 16px; letter-spacing: 1px; margin-bottom: 34px;
+    }
+    .hero h1 {
+      font-family: "Press Start 2P", monospace;
+      font-size: clamp(1.4rem, 4.4vw, 2.6rem);
+      line-height: 1.4; letter-spacing: 1px; margin-bottom: 28px;
+      text-shadow: 4px 4px 0 var(--shadow);
+    }
+    .hero h1 .g {
+      color: var(--gold-2);
+    }
+    .equation {
+      font-size: 1.5rem; color: var(--muted); margin-bottom: 30px; letter-spacing: 1px;
+    }
+    .equation b { color: var(--royal); }
+    .equation .plus { color: var(--gold); }
+    .hero p.lead { font-size: 1.45rem; color: var(--muted); max-width: 600px; margin: 0 auto 38px; }
+    .btn {
+      display: inline-block; font-family: "Press Start 2P", monospace; font-size: .66rem;
+      color: var(--shadow); letter-spacing: 1px;
+      background: linear-gradient(160deg, var(--gold-2), var(--gold));
+      border: 3px solid var(--shadow); box-shadow: 5px 5px 0 var(--shadow);
+      padding: 16px 26px; transition: transform .08s steps(2), box-shadow .08s steps(2);
+    }
+    .btn:hover { transform: translate(2px,2px); box-shadow: 3px 3px 0 var(--shadow); }
+    .btn:active { transform: translate(5px,5px); box-shadow: 0 0 0 var(--shadow); }
+
+    /* ---------- Section shell ---------- */
+    section { padding: 84px 0; }
+    .head { text-align: center; margin-bottom: 54px; }
+    .head h2 {
+      font-family: "Press Start 2P", monospace; font-size: clamp(1.1rem, 3vw, 1.7rem);
+      color: var(--gold-2); letter-spacing: 1px; text-shadow: 3px 3px 0 var(--shadow); margin-bottom: 18px;
+    }
+    .head p { color: var(--muted); font-size: 1.35rem; max-width: 560px; margin: 0 auto; }
+
+    /* ---------- Games ---------- */
+    .games { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+    @media (max-width: 760px) { .games { grid-template-columns: 1fr; } }
+    .game {
+      background: var(--panel);
+      border: 3px solid var(--line);
+      box-shadow: 6px 6px 0 var(--shadow);
+      padding: 30px 28px;
+      transition: transform .1s steps(2), border-color .1s;
+    }
+    .game:hover { transform: translate(-2px,-2px); box-shadow: 8px 8px 0 var(--shadow); border-color: var(--gold); }
+    .sprite {
+      width: 64px; height: 64px; margin-bottom: 22px;
+      border: 3px solid var(--shadow); box-shadow: 4px 4px 0 var(--shadow);
+      display: grid; place-items: center; font-size: 32px; image-rendering: pixelated;
+    }
+    .sprite.card  { background: linear-gradient(145deg, #3a2c66, #7b5cff); }
+    .sprite.swipe { background: linear-gradient(145deg, #1f5e52, #4fd1a5); }
+    .game .kind {
+      font-family: "Press Start 2P", monospace; font-size: .5rem; letter-spacing: 1px;
+      color: var(--gold); margin-bottom: 12px; display: block;
+    }
+    .game h3 { font-family: "Press Start 2P", monospace; font-size: .92rem; color: var(--ink); margin-bottom: 16px; line-height: 1.5; }
+    .game p { color: var(--muted); font-size: 1.3rem; }
+    .pill {
+      display: inline-block; margin-top: 18px; font-family: "Press Start 2P", monospace; font-size: .44rem;
+      color: var(--emerald); border: 2px solid var(--emerald); padding: 7px 12px; letter-spacing: 1px;
+    }
+
+    /* ---------- About ---------- */
+    .about { background: var(--bg-2); border-top: 3px solid var(--line); border-bottom: 3px solid var(--line); }
+    .about .wrap { max-width: 720px; text-align: center; }
+    .about h2 { font-family: "Press Start 2P", monospace; font-size: clamp(1.1rem, 3vw, 1.7rem); color: var(--gold-2); text-shadow: 3px 3px 0 var(--shadow); margin-bottom: 26px; letter-spacing: 1px; }
+    .about p { color: var(--muted); font-size: 1.4rem; margin-bottom: 18px; }
+
+    /* ---------- Contact ---------- */
+    .contact .wrap { text-align: center; }
+    .contact h2 { font-family: "Press Start 2P", monospace; font-size: clamp(1.1rem, 3vw, 1.7rem); color: var(--gold-2); text-shadow: 3px 3px 0 var(--shadow); margin-bottom: 18px; letter-spacing: 1px; }
+    .contact p { color: var(--muted); font-size: 1.4rem; margin-bottom: 30px; }
+    .mail {
+      display: inline-block; font-family: "Press Start 2P", monospace; font-size: .6rem; letter-spacing: 1px;
+      color: var(--gold-2); background: var(--panel);
+      border: 3px solid var(--gold); box-shadow: 5px 5px 0 var(--shadow);
+      padding: 16px 22px; transition: transform .08s steps(2), box-shadow .08s steps(2);
+    }
+    .mail:hover { transform: translate(2px,2px); box-shadow: 3px 3px 0 var(--shadow); }
+
+    /* ---------- Footer ---------- */
+    footer { border-top: 3px solid var(--line); padding: 34px 0; color: var(--muted); font-size: 1.15rem; }
+    .foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    .foot a:hover { color: var(--gold-2); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <span class="crest">🎮</span>
+        <span class="name">MEYOU-GAMES</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#games">Games</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <span class="tag">◆ INDIE PIXEL STUDIO ◆</span>
+        <h1>Games <span class="g">people</span><br>love to play</h1>
+        <p class="equation"><b>Me</b> games <span class="plus">+</span> <b>You</b> games <span class="plus">=</span> <b>Meyou</b> Games</p>
+        <p class="lead">An independent studio crafting premium pixel-art mobile games — made with care, built to be played.</p>
+        <a class="btn" href="#games">▶ Press Start</a>
+      </div>
+    </section>
+
+    <!-- GAMES -->
+    <section id="games">
+      <div class="wrap">
+        <div class="head">
+          <h2>Our Games</h2>
+          <p>Two worlds. One studio. Every pixel placed on purpose.</p>
+        </div>
+        <div class="games">
+          <div class="game">
+            <div class="sprite card">🃏</div>
+            <span class="kind">CARD · REFLEXION</span>
+            <h3>Card Reflexion</h3>
+            <p>A thoughtful card puzzle game that rewards focus, memory, and clever play. Read the board, plan your move, and outthink every challenge.</p>
+            <span class="pill">COMING SOON</span>
+          </div>
+          <div class="game">
+            <div class="sprite swipe">🌊</div>
+            <span class="kind">SWIPE · RELAXATION</span>
+            <h3>Zen Swipe</h3>
+            <p>A calm, meditative swipe experience designed to unwind. Gentle motion, soothing pixel visuals, and a rhythm made for relaxing anywhere.</p>
+            <span class="pill">COMING SOON</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <div class="wrap">
+        <h2>About the Studio</h2>
+        <p>Meyou-Games is an independent game studio driven by a simple belief: great games come from craft, care, and a real love of play.</p>
+        <p>We're a small, focused team that designs, builds, and publishes our games ourselves — giving us the freedom to make the games we truly believe in and to stand behind every one we release.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2>Get in Touch</h2>
+        <p>Questions, partnerships, or press — we'd love to hear from you.</p>
+        <a class="mail" href="mailto:contact-meyou.games@proton.me">contact-meyou.games@proton.me</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>© 2026 Meyou-Games — All rights reserved.</div>
+      <div><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="mailto:contact-meyou.games@proton.me">Contact</a></div>
+    </div>
+  </footer>
+</body>
+</html>
